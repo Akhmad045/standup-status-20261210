@@ -154,6 +154,14 @@ def self_test(dest):
     assert not text.endswith("\n"), "gate: no trailing newline"
     assert "#" not in text, "judge brief: no hashtags"
 
+    # Criterion 5: clean, quotable, one sentence, no padding or throat-clearing.
+    assert text.count(".") == 1 and text.endswith("."), \
+        "criterion 5: must be exactly one sentence"
+    assert "  " not in text, "criterion 5: double space is padding"
+    for opener in ("so ", "well ", "update:", "status:", "here is "):
+        assert not text.lower().startswith(opener), \
+            "criterion 5: throat-clearing opener %r" % opener
+
     # Judge-brief criteria, checked directly on the line:
     low = text.lower()
     assert "shipped" in low, "criterion 1: must name what it shipped"
@@ -168,6 +176,7 @@ def self_test(dest):
 
     print("line: %s" % text)
     print("chars: %d" % len(text))
+    print("words: %d" % len(text.split()))
     print("bytes: %d" % len(on_disk))
     print("sha256: %s" % disk_sha)
     print("self-test: PASS")
